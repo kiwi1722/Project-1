@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITI पंढरपूर - अधिकृत ट्रेड माहिती पोर्टल</title>
+    <style>
+        :root {
+            --primary: #003366;
+            --secondary: #ffcc00;
+            --info-bg: #e3f2fd;
+            --scope-bg: #fff3e0;
+            --doc-bg: #f3e5f5;
+            --contact-bg: #e8f5e9;
+        }
+
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; display: flex; flex-direction: column; background: #f4f7f6; color: #2c3e50; }
+        
+        header { 
+            background: var(--primary); color: white; padding: 25px; text-align: center;
+            border-bottom: 5px solid var(--secondary); box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .main-container { display: flex; flex: 1; height: calc(100vh - 120px); }
+
+        .sidebar { 
+            width: 320px; background: white; border-right: 2px solid #ddd; 
+            overflow-y: auto; padding: 10px;
+        }
+        .trade-btn { 
+            padding: 14px; border-bottom: 1px solid #eee; cursor: pointer; 
+            transition: 0.3s; font-size: 14px; color: var(--primary); font-weight: bold;
+        }
+        .trade-btn:hover { background: var(--secondary); color: black; border-radius: 8px; transform: translateX(5px); }
+
+        .content { flex: 1; padding: 25px; overflow-y: auto; background: white; margin: 15px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        
+        .info-card { background: var(--info-bg); padding: 25px; border-radius: 12px; border-top: 6px solid var(--primary); margin-bottom: 15px; }
+        
+        .trade-header { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+        .trade-info-text h2 { color: var(--primary); margin-top: 0; font-size: 26px; border-bottom: 3px solid var(--secondary); display: inline-block; padding-bottom: 5px; }
+        
+        .trade-description { font-size: 17px; line-height: 1.8; color: #34495e; font-weight: 500; text-align: justify; }
+        
+        .trade-image-container { position: relative; overflow: hidden; border-radius: 12px; border: 4px solid white; box-shadow: 0 6px 15px rgba(0,0,0,0.2); }
+        .trade-image { width: 350px; height: 240px; object-fit: cover; transition: transform 0.5s ease; display: block; }
+        .trade-image-container:hover .trade-image { transform: scale(1.1); }
+
+        .scope-box { background: var(--scope-bg); padding: 20px; border-radius: 10px; border-left: 6px solid #ff9800; margin-bottom: 15px; }
+        .scope-box h3 { color: #e65100; margin-top: 0; }
+        .scope-list { color: #444; line-height: 1.8; font-size: 15px; }
+
+        .doc-box { background: var(--doc-bg); padding: 20px; border-radius: 10px; border-left: 6px solid #7b1fa2; margin-bottom: 15px; }
+        .doc-box h3 { color: #4a148c; margin-top: 0; }
+        .doc-list { margin: 0; padding-left: 20px; color: #333; line-height: 1.7; display: grid; grid-template-columns: 1fr 1fr; }
+
+        .contact-box { background: var(--contact-bg); padding: 20px; border-radius: 10px; border-left: 6px solid #2e7d32; }
+        .contact-box h3 { color: #1b5e20; margin-top: 0; }
+
+        .welcome-screen { text-align: center; padding: 40px; }
+        .welcome-image { width: 100%; max-width: 650px; border-radius: 15px; margin-bottom: 25px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); border: 4px solid #fff; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>यशवंतराव केळकर शासकीय औद्योगिक प्रशिक्षण संस्था, पंढरपूर</h1>
+    <p>जुना कासेगांव रोड, पंढरपूर - 413304 | सोलापूर जिल्हा</p>
+</header>
+
+<div class="main-container">
+    <div class="sidebar">
+        <div class="trade-btn" onclick="showData(1)">1. Welder (वेल्डर)</div>
+        <div class="trade-btn" onclick="showData(2)">2. Welder (DST)</div>
+        <div class="trade-btn" onclick="showData(3)">3. COPA & Programming</div>
+        <div class="trade-btn" onclick="showData(4)">4. Mechanic Tractor</div>
+        <div class="trade-btn" onclick="showData(5)">5. Plumber (प्लंबर)</div>
+        <div class="trade-btn" onclick="showData(6)">6. Wood Work Tech.</div>
+        <div class="trade-btn" onclick="showData(7)">7. Mechanic Motor Vehicle</div>
+        <div class="trade-btn" onclick="showData(8)">8. Electrician (इलेक्ट्रिशिअन)</div>
+        <div class="trade-btn" onclick="showData(9)">9. Fitter (फिटर)</div>
+        <div class="trade-btn" onclick="showData(10)">10. Turner (टर्नर)</div>
+        <div class="trade-btn" onclick="showData(11)">11. Draughtsman Civil</div>
+        <div class="trade-btn" onclick="showData(12)">12. ICTSM</div>
+        <div class="trade-btn" onclick="showData(13)">13. Machinist (मशिनिस्ट)</div>
+    </div>
+
+    <div class="content" id="output">
+        <div class="welcome-screen">
+            <img src="IMG_20260117_113817.jpg" alt="ITI Building" class="welcome-image">
+            <h2>ITI पंढरपूर प्रवेश माहिती पोर्टलवर आपले स्वागत आहे!</h2>
+            <p style="font-size: 18px; color: #555;">सविस्तर माहिती आणि करिअर संधी पाहण्यासाठी डावीकडील यादीतून ट्रेड निवडा.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    const tradeDetails = {
+        1: { 
+            n: "वेल्डर (Welder)", 
+            i: "IMG-20260119-WA0074.jpg", 
+            d: "आयटीआय वेल्डर कोर्समध्ये धातू जोडणे, आर्क, गॅस वेल्डिंग, सुरक्षा नियम आणि धातू फॅब्रिकेशनचे प्रशिक्षण दिले जाते. यामुळे विद्यार्थी उत्पादन, बांधकाम आणि ऑटोमोटिव्ह क्षेत्रात कुशल वेल्डर म्हणून तयार होतात.", 
+            s: "<b>उद्योग:</b> उत्पादन, बांधकाम, ऑटोमोबाईल, रेल्वे, पेट्रोलियम.<br><b>नोकरी:</b> स्ट्रक्चरल वेल्डर, पाईप वेल्डर, वेल्डिंग टेक्निशियन.<br><b>स्वयंरोजगार:</b> स्वतःचा वेल्डिंग वर्कशॉप सुरू करू शकता.", 
+            c: "श्री.सावंत डी.एन. सर / श्री.सुर्यवंशी सर - 9822603886 / 9970380318" 
+        },
+        2: { 
+            n: "वेल्डर (DST)", 
+            i: "IMG-20260119-WA0072.jpg", 
+            d: "ड्युअल सिस्टम ऑफ ट्रेनिंग (DST) अंतर्गत निमे प्रशिक्षण संस्थेत आणि निमे प्रशिक्षण थेट उद्योगांमध्ये दिले जाते. हे प्रशिक्षण केंद्र सरकारच्या DGT आणि राज्याच्या DVET द्वारे नियंत्रित केले जाते.", 
+            s: "<b>क्षेत्र:</b> तेल आणि नैसर्गिक वायू, जहाज बांधणी, रेल्वे.<br><b>संधी:</b> वेल्डिंग सुपरवायझर, फॅब्रिकेटर. रोबोटिक वेल्डिंग सारख्या प्रगत तंत्रज्ञानात प्रगतीची संधी.", 
+            c: "श्री.सुर्यवंशी सर - 9970380318" 
+        },
+        3: { 
+            n: "COPA (Computer Operator and Programming Assistant)", 
+            i: "IMG_20260120_144041.jpg", 
+            d: "हा कोर्स संगणक हाताळणी, MS Office, डेटा एंट्री, वेब डिझायनिंग आणि प्रोग्रामिंगचे मूलभूत ज्ञान देतो. आधुनिक डिजिटल युगात हा अत्यंत रोजगारक्षम कोर्स आहे.", 
+            s: "<b>शासकीय:</b> रेल्वे, बँक व सरकारी कार्यालयात डेटा एंट्री ऑपरेटर, क्लर्क.<br><b>खाजगी:</b> IT कंपन्या, सायबर कॅफे, शाळांमध्ये लॅब सहाय्यक.", 
+            c: "श्री.पाटील सर - 9970794226" 
+        },
+        4: { 
+            n: "मेकॅनिक ट्रॅक्टर (Mechanic Tractor)", 
+            i: "IMG-20260119-WA0021.jpg", 
+            d: "ट्रॅक्टर आणि कृषी यंत्रसामग्रीच्या दुरुस्ती, देखभाल आणि निदानाचे प्रशिक्षण. यात इंजिन, हायड्रॉलिक आणि इलेक्ट्रिकल सिस्टीमचा समावेश असतो.", 
+            s: "<b>कंपन्या:</b> महिंद्रा, स्वराज, जॉन डीअर, सोनालिका डीलरशिप व सर्व्हिस सेंटर.<br><b>इतर:</b> कृषी विभाग, डिझेल इंजिन दुरुस्ती, शेती महामंडळ.", 
+            c: "श्री.सावंत सर / श्री.आघम सर - 9168113319 / 8975389213" 
+        },
+        5: { 
+            n: "प्लंबर (Plumber)", 
+            i: "IMG-20260119-WA0008.jpg", 
+            d: "पाणीपुरवठा आणि सांडपाणी व्यवस्थापनासाठी पाईप फिटिंग, दुरुस्ती आणि स्थापनेचे कौशल्य. घरगुती आणि औद्योगिक अशा दोन्ही स्तरावर प्रशिक्षण दिले जाते.", 
+            s: "<b>शासकीय:</b> रेल्वे, माजगाव डॉक, नगरपरिषद, महानगरपालिका, मेट्रो.<br><b>खाजगी:</b> रिअल इस्टेट कंपन्या, प्लंबिंग सुपरवायझर, औद्योगिक फायर पाईपलाईन.", 
+            c: "श्री.बिबे सर - 8983218117" 
+        },
+        6: { 
+            n: "वुड वर्क टेक्निशियन (Wood Work Technician)", 
+            i: "IMG-20260119-WA0046.jpg", 
+            d: "आधुनिक लाकडी फर्निचर बनवणे, यंत्रसामग्री चालवणे आणि इंटिरियर फिटिंग तयार करणे. गृहसजावट आणि फर्निचर उद्योगासाठी कुशल कारागीर तयार करणे हा उद्देश आहे.", 
+            s: "<b>संधी:</b> फर्निचर उत्पादक कंपन्या, इंटिरियर डिझायनिंग फर्म्स, प्रॉडक्शन सुपरवायझर.<br><b>व्यवसाय:</b> स्वतःचा फर्निचर मॅन्युफॅक्चरिंग व्यवसाय.", 
+            c: "श्री.भंडारी सर - 9545154893" 
+        },
+        7: { 
+            n: "मेकॅनिक मोटर व्हेईकल (MMV)", 
+            i: "IMG-20260120-WA0018.jpg", 
+            d: "वाहनांचे इंजिन, रचना, देखभाल आणि दुरुस्तीचे प्रशिक्षण. यात सेन्सर्स, ECM आणि इलेक्ट्रिक वाहनांचे आधुनिक तंत्रज्ञान शिकवले जाते.", 
+            s: "<b>सरकारी:</b> BRO, आर्मी, रेल्वे, ST महामंडळ.<br><b>खाजगी:</b> टाटा मोटर्स, बजाज, मारुती सुझुकी. स्वतःचे गॅरेज सुरू करण्याची उत्तम संधी.", 
+            c: "श्री.मगर सर / श्री.भोसले सर - 9673220690 / 9921627196" 
+        },
+        8: { 
+            n: "इलेक्ट्रिशिअन (Electrician)", 
+            i: "IMG-20260119-WA0063.jpg", 
+            d: "घरगुती आणि औद्योगिक वायरिंग, इलेक्ट्रिक उपकरणे दुरुस्ती, मोटार रिवाईंडिंग आणि पॉवर प्लांट मेंटेनन्सचे सखोल प्रशिक्षण.", 
+            s: "<b>शासकीय:</b> MSEDCL (महावितरण), रेल्वे, DRDO, संरक्षण मंत्रालय.<br><b>खाजगी:</b> सोलर प्लांट, हॉटेल, बांधकाम कंपन्या. कंत्राटदार म्हणून काम करण्याची संधी.", 
+            c: "सौ.अनेराव मॅडम - 9850629607" 
+        },
+        9: { 
+            n: "फिटर (Fitter)", 
+            i: "IMG-20260119-WA0015.jpg", 
+            d: "यंत्रसामग्री जोडणे, बसवणे आणि दुरुस्त करणे. यात मशिनरी असेंब्ली, वेल्डिंग आणि पाईपलाईन फिटिंगचे ज्ञान मिळते.", 
+            s: "<b>संधी:</b> मॅन्युफॅक्चरिंग कंपन्या, टाटा मोटर्स, रिलायन्स, ऑईल रिफायनरी.<br><b>सरकारी:</b> रेल्वे वॅगन मेंटेनन्स, संरक्षण उत्पादन संस्था.", 
+            c: "श्री.स्वामी सर / श्री.बुलबुले सर - 8600973979 / 7972921862" 
+        },
+        10: { 
+            n: "टर्नर (Turner)", 
+            i: "IMG-20260119-WA0004.jpg", 
+            d: "लेथ, शेपर आणि बोरिंग मशीनवर धातू कापून विविध सुटे भाग तयार करणे. उत्पादन क्षेत्रात अचूक भाग बनवण्यासाठी टर्नरची गरज असते.", 
+            s: "<b>शासकीय:</b> ऑर्डनन्स फॅक्टरी, रेल्वे, ISRO, BHEL, NTPC, आर्मी बेस कॅम्प.<br><b>खाजगी:</b> ऑटोमोबाईल सुटे भाग निर्मिती, खाजगी वर्कशॉप.", 
+            c: "श्री.सातपुते सर / श्री.तावस्कर सर - 8668905587 / 8149330551" 
+        },
+        11: { 
+            n: "Draughtsman Civil", 
+            i: "IMG-20260119-WA0006.jpg", 
+            d: "सिव्हिल इंजिनिअरिंग प्रकल्पांसाठी तांत्रिक रेखाचित्रे तयार करणे. यात मॅन्युअल ड्रॉईंग आणि AutoCAD सॉफ्टवेअरचे प्रशिक्षण दिले जाते.", 
+            s: "<b>शासकीय:</b> PWD, महानगरपालिका, जिल्हा परिषद, जलसंपदा विभाग.<br><b>खाजगी:</b> आर्किटेक्ट फर्म्स, कन्स्ट्रक्शन कंपन्या. स्वतःचा कन्सल्टन्सी व्यवसाय.", 
+            c: "श्री.मासाळ सर - 9860865160" 
+        },
+        12: { 
+            n: "ICTSM (IT System Maintenance)", 
+            i: "IMG_20260120_144204.jpg", 
+            d: "संगणक हार्डवेअर, नेटवर्किंग, सॉफ्टवेअर आणि कम्युनिकेशन सिस्टीमची स्थापना आणि देखभाल करण्याचे आधुनिक तंत्रज्ञान.", 
+            s: "<b>संधी:</b> आयटी कंपन्या, कॉर्पोरेट डेटा सेंटर्स, टेलिकॉम सेक्टर.<br><b>व्यवसाय:</b> मोबाईल आणि संगणक दुरुस्ती विक्री व सेवा केंद्र.", 
+            c: "श्री.पाटील सर - 9970794226" 
+        },
+        13: { 
+            n: "मशिनिस्ट (Machinist)", 
+            i: "IMG-20260119-WA0013.jpg", 
+            d: "मिलिंग, ग्राइंडिंग आणि लेथ मशीनवर अचूक भाग तयार करणे. प्रगत मशिनरी हाताळण्याचे कौशल्य या कोर्समध्ये शिकवले जाते.", 
+            s: "<b>शासकीय:</b> DRDO, ISRO, रेल्वे वर्कशॉप, ऑईल कंपन्या, शिपिंग कंपन्या.<br><b>खाजगी:</b> एरोस्पेस आणि अवजड यंत्रसामग्री निर्मिती उद्योग.", 
+            c: "श्री.कनसे सर - 9860884280" 
+        }
+    };
+
+    function showData(id) {
+        const item = tradeDetails[id];
+        const out = document.getElementById('output');
+        out.innerHTML = `
+            <div class="trade-display">
+                <div class="info-card">
+                    <div class="trade-header">
+                        <div class="trade-info-text">
+                            <h2>${item.n}</h2>
+                            <p class="trade-description">${item.d}</p>
+                        </div>
+                        <div class="trade-image-container">
+                            <img src="${item.i}" class="trade-image" alt="${item.n}">
+                        </div>
+                    </div>
+                </div>
+                <div class="scope-box">
+                    <h3>🎯 करिअर संधी आणि स्कोप:</h3>
+                    <p class="scope-list">${item.s}</p>
+                </div>
+                <div class="doc-box">
+                    <h3>📄 प्रवेशासाठी आवश्यक कागदपत्रे (Full Checklist):</h3>
+                    <ul class="doc-list">
+                        <li>✅ १० वी / १२ वी गुणपत्रिका (Original)</li>
+                        <li>✅ शाळा सोडल्याचा दाखला (L.C.)</li>
+                        <li>✅ जातीचे प्रमाणपत्र (Caste Certificate)</li>
+                        <li>✅ आधार कार्ड (Aadhar Card)</li>
+                        <li>✅ डोमिसाईल प्रमाणपत्र (Domicile)</li>
+                        <li>✅ नॉन-क्रिमिलेअर प्रमाणपत्र (आवश्यकतेनुसार)</li>
+                        <li>✅ उत्पन्नाचा दाखला (Income Certificate)</li>
+                        <li>✅ पासपोर्ट फोटो (४ नग)</li>
+                        <li>✅ बँक पासबुक फोटोकॉपी</li>
+                        <li>✅ ई-मेल आयडी व मोबाईल नंबर</li>
+                    </ul>
+                </div>
+                <div class="contact-box">
+                    <h3>📞 प्रवेश मार्गदर्शक व संपर्क:</h3>
+                    <p style="font-size: 18px;"><strong>शिक्षक:</strong> ${item.c}</p>
+                </div>
+            </div>`;
+    }
+</script>
+</body>
+</html
